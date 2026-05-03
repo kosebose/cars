@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <title>Марки коли</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f5f5f5;
+    }
+
+    input {
+      padding: 10px;
+      width: 200px;
+      margin: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: white;
+      margin: 10px;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    li:hover {
+      background: lightblue;
+    }
+
+    img {
+      width: 300px;
+      margin-top: 15px;
+      border-radius: 10px;
+    }
+
+    #info {
+      margin-top: 10px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Марки коли 🚗</h1>
+
+<!-- 🔍 ТЪРСАЧКА -->
+<input type="text" id="search" placeholder="Търси марка..." onkeyup="filterCars()">
+
+<ul id="carList">
+  <li onclick="showCar('BMW')">BMW</li>
+  <li onclick="showCar('Audi')">Audi</li>
+  <li onclick="showCar('Mercedes')">Mercedes</li>
+  <li onclick="showCar('Opel')">Opel</li>
+</ul>
+
+<div id="info"></div>
+<img id="image" style="display:none;">
+
+<script>
+const data = {
+  BMW: {
+    text: "BMW - спортни немски автомобили",
+    img: "bmw.jpg"
+  },
+  Audi: {
+    text: "Audi - комфорт и Quattro задвижване",
+    img: "audi.jpg"
+  },
+  Mercedes: {
+    text: "Mercedes - лукс и качество",
+    img: "mercedes.jpg"
+  },
+  Opel: {
+    text: "Opel - достъпни и надеждни автомобили",
+    img: "opel.jpg"
+  }
+};
+
+// 📌 показване на марка
+function showCar(brand) {
+  document.getElementById("info").innerText = data[brand].text;
+
+  const img = document.getElementById("image");
+  img.src = data[brand].img;
+  img.style.display = "block";
+}
+
+// 🔍 търсачка
+function filterCars() {
+  const input = document.getElementById("search").value.toLowerCase();
+  const items = document.querySelectorAll("#carList li");
+
+  items.forEach(item => {
+    const text = item.innerText.toLowerCase();
+    item.style.display = text.includes(input) ? "block" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
